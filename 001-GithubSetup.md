@@ -41,3 +41,14 @@ Click on Add Rule.
 * Branch Name Pattern: master
 * Check Require Pull Request Review before merging.
 * Save Changes.
+
+Due to this setup, if someone directly tries to checkin code to master branch, will see this message:
+
+```
+Repository ssh://git@github.com/anadi-github/mylog.git
+
+protected branch hook declined
+error: GH006: Protected branch update failed for refs/heads/master.
+error: At least 1 approving review is required by reviewers with write access.
+```
+
