@@ -46,6 +46,12 @@ Host github.com-ag
     User git
     IdentityFile ~/.ssh/id_rsa_ag
 
+#anadi-teemup
+Host github.com-at
+	HostName github.com
+	User git
+	IdentityFile ~/.ssh/id_rsa_at
+
 ```
 
 * Go to am dir and clone the project:
@@ -59,9 +65,13 @@ mishra.anadi@gmail.com
 ```
 
 * Go to ag dir and clone the project (Note github.com-ag, used from config file):
+```bash
 anadi@anadi-LT:~/wkspcMulti/ag
 $ git clone git@github.com-ag:anadi-github/mylog.git
 Cloning into 'mylog'...
 $ git config user.name "anadi-github"
 $ git config user.email "anadi.github@gmail.com"
+```
+
+* Do similar for anadi-teemup by modifying github.com to github.com-at in repo path
 
