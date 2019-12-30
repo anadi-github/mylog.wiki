@@ -52,3 +52,6 @@ error: GH006: Protected branch update failed for refs/heads/master.
 error: At least 1 approving review is required by reviewers with write access.
 ```
 
+### anadi-teemup tries to commit directly to master
+
+See [Checking into master directly](005-MasterMistake)

@@ -1,0 +1,81 @@
+# Committing to master directly - a mistake
+
+We will try this scenario:
+1. anadi-teemup will make a change in master and try to commit directly to master
+2. The commit will fail to the remote on push
+3. anadi-teemup will reset the local to master
+4. anadi-teemup will convert the master branch to a dev-at2
+5. anadi-teemup will create a pull request, ask am to review and ag to merge
+
+
+This will further devolve into Pull Request Tutorial
+1. anadi will review on UI
+2. anadi will review on command line
+3. anadi-github will review and reject on UI
+4. anadi-github will review and reject on command line
+5. anadi-github will review and merge on UI
+6. anadi-github will review and merge on command line
+
+## 1. Make a mistake
+1. anadi-teemup pulls master:
+
+```bash
+$ git clone git@github.com-at:anadi-github/mylog.git
+```
+
+2. anadi-teemup makes an addition to last line of README.md
+```bash
+$ vim README.md 
+#make the change and save it
+
+```
+
+3. anadi-teemup tries to commit
+```bash
+$ git add .
+$ git commit -m "trying to add to master"
+$ git push origin master
+Counting objects: 3, done.
+Delta compression using up to 4 threads.
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 355 bytes | 355.00 KiB/s, done.
+Total 3 (delta 1), reused 0 (delta 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+remote: error: GH006: Protected branch update failed for refs/heads/master.
+remote: error: At least 1 approving review is required by reviewers with write access.
+To github.com-at:anadi-github/mylog.git
+ ! [remote rejected] master -> master (protected branch hook declined)
+error: failed to push some refs to 'git@github.com-at:anadi-github/mylog.git'
+$ git log
+commit e205a8efc0dc8859647801b9dccb3ace4b9a31dd (HEAD -> master)
+Author: anadi-teemup <anadi.teemup@gmail.com>
+Date:   Mon Dec 30 23:24:15 2019 +0530
+
+    trying to add to master
+
+commit 46ee6465f4b0ac572dd8043102730cc0d8342a46 (origin/master, origin/HEAD)
+Merge: 966f36a 74cf13e
+Author: anadi-github <58594835+anadi-github@users.noreply.github.com>
+Date:   Mon Dec 30 23:15:32 2019 +0530
+
+    Merge pull request #1 from anadi-github/dev_ag1
+
+    dev_ag1 is merged to master
+
+commit 74cf13e97d2d58c5b9f3dcbe32e0e9ed287bf8af (origin/dev_ag1)
+Author: anadi <mishra.anadi@gmail.com>
+Date:   Sat Dec 7 23:03:58 2019 +0530
+
+    Merged master to dev_ag1 and deleted master local branch
+
+commit ca82e841e4ef3aa51e3fd9c0a91dd569188d8102
+Author: anadi <mishra.anadi@gmail.com>
+Date:   Sat Dec 7 22:41:24 2019 +0530
+
+$ git status
+On branch master
+Your branch is ahead of 'origin/master' by 1 commit.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+```

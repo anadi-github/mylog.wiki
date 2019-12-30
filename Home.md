@@ -13,3 +13,7 @@ See [Key Signature Verification](003-KeySig)
 ## Setup Multiple Github Accounts on one machine
 See [Multiple Accounts Setup](004-MultGithubAc)
 
+## anadi-teemup tries to commit directly to master
+
+See [Checking into master directly](005-MasterMistake)
+
