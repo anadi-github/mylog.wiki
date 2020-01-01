@@ -16,7 +16,7 @@ This will further devolve into Pull Request Tutorial
 5. anadi-github will review and merge on UI
 6. anadi-github will review and merge on command line
 
-## 1. Make a mistake
+## Make a mistake
 1. anadi-teemup pulls master:
 
 ```bash
@@ -115,6 +115,36 @@ $ git cherry-pick e205a8efc0dc8859647801b9dccb3ace4b9a31dd
  1 file changed, 2 insertions(+)
 
 ```
+Understand: cherry-pic command moved the head of master branch (where the offending commit was) to head of dev_at2. Remember, dev_at2 doesn't even exist on remote, and local master is one step ahead of remote master.
 
+## Final fix to local repo
 Local master has to be moved back by HEAD~1 to fix the local repo and bring it in sync to remote.
-Now the new branch has to be pushed to origin
+
+```bash
+$ git checkout master
+$ git fetch origin
+$ git reset --hard origin/master
+$ git log # will show cherry-picked commit isnt the head of the master anymore.
+```
+
+Now the new branch has to be pushed to origin:
+```bash
+# make any more changes to README you need to do and then commit it.
+
+# git push origin dev_at2
+Counting objects: 6, done.
+Delta compression using up to 4 threads.
+Compressing objects: 100% (6/6), done.
+Writing objects: 100% (6/6), 710 bytes | 710.00 KiB/s, done.
+Total 6 (delta 2), reused 0 (delta 0)
+remote: Resolving deltas: 100% (2/2), completed with 1 local object.
+remote:
+remote: Create a pull request for 'dev_at2' on GitHub by visiting:
+remote:      https://github.com/anadi-github/mylog/pull/new/dev_at2
+remote:
+To github.com-at:anadi-github/mylog.git
+ * [new branch]      dev_at2 -> dev_at2
+
+```
+
+Local is now perfectly in sync with remote, a new pull request for dev_at2 can be created too.
