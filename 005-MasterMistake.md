@@ -79,3 +79,42 @@ Your branch is ahead of 'origin/master' by 1 commit.
 
 nothing to commit, working tree clean
 ```
+
+## Create and move the commit to a new dev branch
+
+``` bash
+$ git branch dev_at2 HEAD~1
+
+$ git branch
+  dev_at2
+* master
+
+$ git checkout dev_at2
+Switched to branch 'dev_at2'
+
+$ git log
+commit 46ee6465f4b0ac572dd8043102730cc0d8342a46 (HEAD -> dev_at2, origin/master, origin/HEAD)
+Merge: 966f36a 74cf13e
+Author: anadi-github <58594835+anadi-github@users.noreply.github.com>
+Date:   Mon Dec 30 23:15:32 2019 +0530
+
+    Merge pull request #1 from anadi-github/dev_ag1
+
+    dev_ag1 is merged to master
+
+commit 74cf13e97d2d58c5b9f3dcbe32e0e9ed287bf8af (origin/dev_ag1)
+Author: anadi <mishra.anadi@gmail.com>
+Date:   Sat Dec 7 23:03:58 2019 +0530
+
+$ git checkout dev_at2
+Switched to branch 'dev_at2'
+
+$ git cherry-pick e205a8efc0dc8859647801b9dccb3ace4b9a31dd
+[dev_at2 fda4e21] trying to add to master
+ Date: Mon Dec 30 23:24:15 2019 +0530
+ 1 file changed, 2 insertions(+)
+
+```
+
+Local master has to be moved back by HEAD~1 to fix the local repo and bring it in sync to remote.
+Now the new branch has to be pushed to origin
