@@ -4,5 +4,5 @@ Largely this [tute](https://www.tutorialspoint.com/android/android_studio.htm) h
 
 Andorid App registering with google uses these [steps](https://androidclarified.com/google-signin-android-example/).
 
-Android App signing uses these [steps](010-Sha1AndroidApp.md)
+Android App signing uses these [steps](010-Sha1AndroidApp)
 

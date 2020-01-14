@@ -17,3 +17,6 @@ See [Multiple Accounts Setup](004-MultGithubAc)
 
 See [Checking into master directly](005-MasterMistake)
 
+## Android App wiki
+
+See is [here](AndroidSetup)
